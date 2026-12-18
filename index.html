@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía anti-estafas digitales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background-color: #ffffff;
+      color: #212121;
+      line-height: 1.65;
+      padding: 0 12px 24px 12px;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor principal alineado al ancho de Google Sites */
+    .gs-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Encabezado limpio estilo banner */
+    .gs-header {
+      background-color: #1a73e8;
+      color: #ffffff;
+      padding: 28px 20px;
+      border-radius: 6px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .gs-logo {
+      max-height: 70px;
+      width: auto;
+      margin-bottom: 10px;
+      object-fit: contain;
+    }
+
+    .gs-header h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .gs-header p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    /* Menú de pestañas interno */
+    .gs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      border-bottom: 1px solid #dadce0;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .gs-tab {
+      background-color: #f1f3f4;
+      color: #3c4043;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 4px;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .gs-tab:hover {
+      background-color: #e8eaed;
+    }
+
+    .gs-tab.active {
+      background-color: #1a73e8;
+      color: #ffffff;
+    }
+
+    /* Secciones / Pestañas */
+    .gs-section {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .gs-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1a73e8;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    /* Textos justificados obligatorios */
+    .gs-text {
+      text-align: justify;
+      font-size: 0.97rem;
+      color: #3c4043;
+      margin-bottom: 16px;
+    }
+
+    /* Divisor nativo de Google Sites */
+    .gs-divider {
+      border: 0;
+      border-top: 1px solid #dadce0;
+      margin: 22px 0;
+    }
+
+    /* Bloques de 2 columnas */
+    .gs-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .gs-row-2.reverse {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    /* Bloques de 3 columnas */
+    .gs-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .gs-card {
+      background-color: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    /* Imágenes transparentes (.PNG) */
+    .gs-img-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+    }
+
+    .gs-img-box img {
+      max-width: 110px;
+      max-height: 110px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Botones estilo Google Sites */
+    .gs-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .gs-btn {
+      background-color: #1a73e8;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .gs-btn:hover {
+      background-color: #1557b0;
+    }
+
+    /* Bloques de texto plegable (Collapsible) */
+    .gs-accordion {
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .gs-accordion-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #f8f9fa;
+      color: #202124;
+      border: none;
+      padding: 12px 16px;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.97rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gs-accordion-content {
+      display: none;
+      padding: 14px 16px;
+      background-color: #ffffff;
+      border-top: 1px solid #dadce0;
+    }
+
+    .gs-accordion-content.open {
+      display: block;
+    }
+
+    /* Responsive para celular */
+    @media (max-width: 720px) {
+      .gs-row-2,
+      .gs-row-2.reverse,
+      .gs-row-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .gs-header h1 {
+        font-size: 1.4rem;
+      }
+
+      .gs-tab {
+        flex: 1 1 45%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gs-container">
+    <!-- Encabezado con espacio para el escudo del colegio sin fondo (.PNG) -->
+    <header class="gs-header">
+      <!-- Reemplaza el src por tu link de imagen .PNG sin fondo del escudo -->
+      <img class="gs-logo" src="https://via.placeholder.com/120x120.png?text=ESCUDO+PNG" alt="Escudo Unidad Educativa Carmen Mora de Encalada">
+      <h1>Guía anti-estafas digitales</h1>
+      <p>Unidad Educativa "Carmen Mora de Encalada" · 2do Bachillerato Técnico en Informática "B"</p>
+    </header>
+
+    <!-- Navegación interna -->
+    <nav class="gs-nav">
+      <button class="gs-tab active" onclick="showTab('inicio', this)">Inicio</button>
+      <button class="gs-tab" onclick="showTab('estafas', this)">Estafas comunes</button>
+      <button class="gs-tab" onclick="showTab('detectar', this)">Cómo detectarlas</button>
+      <button class="gs-tab" onclick="showTab('quehacer', this)">Qué hacer</button>
+    </nav>
+
+    <!-- PESTAÑA 1: INICIO -->
+    <section id="inicio" class="gs-section active">
+      <h2>Guía práctica para reconocer engaños por internet</h2>
+      <div class="gs-row-2">
+        <div class="gs-img-box">
+          <!-- Reemplaza el src por tu ícono .PNG sin fondo de escudo/candado -->
+          <img src="https://via.placeholder.com/120x120.png?text=ESCUDO+PNG" alt="Ícono de seguridad digital">
+        </div>
+        <div>
+          <p class="gs-text">
+            Todos los días llegan mensajes raros por WhatsApp, correos falsos de bancos o enlaces de premios que nunca pedimos. Esta página reúne ejemplos reales y pasos sencillos para detectar esas trampas antes de hacer clic o compartir datos personales. Todo el contenido está pensado para leerse rápido desde el celular o la computadora.
+          </p>
+        </div>
+      </div>
+
+      <hr class="gs-divider">
+
+      <h3>Explora las secciones de la guía</h3>
+      <div class="gs-btn-group">
+        <button class="gs-btn" onclick="goTab('estafas', 1)">Ver estafas comunes</button>
+        <button class="gs-btn" onclick="goTab('detectar', 2)">Cómo detectarlas</button>
+        <button class="gs-btn" onclick="goTab('quehacer', 3)">Qué hacer si caíste</button>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: ESTAFAS COMUNES -->
+    <section id="estafas" class="gs-section">
+      <h2>Estafas más comunes que llegan al celular</h2>
+      <p class="gs-text">
+        Las estafas más repetidas suelen usar el apuro o la emoción para que no pienses con calma. A continuación se muestran tres modalidades que ocurren con frecuencia en redes sociales y correo electrónico.
+      </p>
+
+      <div class="gs-row-3">
+        <div class="gs-card">
+          <div class="gs-img-box">
+            <!-- Ícono de paquete sin fondo .PNG -->
+            <img src="https://via.placeholder.com/100x100.png?text=PAQUETE+PNG" alt="Paquete sospechoso">
+          </div>
+          <h3>Premios y paquetes</h3>
+          <p class="gs-text">
+            Mensajes que avisan sobre un envío retenido o un bono falso, siempre acompañados de un enlace acortado para pedir tus datos o un pago pequeño.
+          </p>
+        </div>
+
+        <div class="gs-card">
+          <div class="gs-img-box">
+            <!-- Ícono de celular sin fondo .PNG -->
+            <img src="https://via.placeholder.com/100x100.png?text=CELULAR+PNG" alt="Mensaje de familiar falso">
+          </div>
+          <h3>Falsos familiares</h3>
+          <p class="gs-text">
+            Escriben desde un número desconocido fingiendo ser un familiar o amigo que tuvo una emergencia y necesita una transferencia inmediata.
+          </p>
+        </div>
+
+        <div class="gs-card">
+          <div class="gs-img-box">
+            <!-- Ícono de correo sin fondo .PNG -->
+            <img src="https://via.placeholder.com/100x100.png?text=CORREO+PNG" alt="Correo falso de banco">
+          </div>
+          <h3>Correos de bancos</h3>
+          <p class="gs-text">
+            Llegan correos con logos copiados de bancos pidiendo validar la cuenta o cambiar la contraseña en menos de una hora para evitar un bloqueo.
+          </p>
+        </div>
+      </div>
+
+      <hr class="gs-divider">
+      <div class="gs-btn-group">
+        <button class="gs-btn" onclick="goTab('detectar', 2)">Siguiente: Cómo detectarlas</button>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: CÓMO DETECTARLAS -->
+    <section id="detectar" class="gs-section">
+      <h2>Cómo detectar un enlace o correo falso</h2>
+      <div class="gs-row-2">
+        <div class="gs-img-box">
+          <!-- Ícono de lupa sin fondo .PNG -->
+          <img src="https://via.placeholder.com/110x110.png?text=LUPA+PNG" alt="Revisar enlaces">
+        </div>
+        <div>
+          <p class="gs-text">
+            Antes de abrir un enlace o responder un mensaje dudoso conviene revisar tres detalles básicos. Haz clic en cada punto de abajo para leer la recomendación.
+          </p>
+        </div>
+      </div>
+
+      <div class="gs-accordion">
+        <button class="gs-accordion-btn" onclick="toggleAcc(this)">
+          1. Revisa el remitente real <span>+</span>
+        </button>
+        <div class="gs-accordion-content">
+          <p class="gs-text">
+            Observa la dirección real del correo electrónico, no solo el nombre que aparece arriba. Las cuentas falsas suelen tener letras mezcladas o dominios gratuitos que no pertenecen a la empresa oficial.
+          </p>
+        </div>
+      </div>
+
+      <div class="gs-accordion">
+        <button class="gs-accordion-btn" onclick="toggleAcc(this)">
+          2. Fíjate en la dirección web <span>+</span>
+        </button>
+        <div class="gs-accordion-content">
+          <p class="gs-text">
+            Lee bien el enlace antes de tocarlo para ver si faltan letras, si tiene números en lugar de vocales o palabras raras en el nombre de la página.
+          </p>
+        </div>
+      </div>
+
+      <div class="gs-accordion">
+        <button class="gs-accordion-btn" onclick="toggleAcc(this)">
+          3. Desconfía de la urgencia <span>+</span>
+        </button>
+        <div class="gs-accordion-content">
+          <p class="gs-text">
+            Si el mensaje amenaza con bloquear tu cuenta de inmediato o te pide un código que llegó por SMS, es casi seguro que se trata de un intento de robo de datos.
+          </p>
+        </div>
+      </div>
+
+      <hr class="gs-divider">
+      <div class="gs-btn-group">
+        <button class="gs-btn" onclick="goTab('quehacer', 3)">Siguiente: Qué hacer</button>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: QUÉ HACER -->
+    <section id="quehacer" class="gs-section">
+      <h2>Qué hacer si ya caíste en un engaño</h2>
+      <div class="gs-row-2 reverse">
+        <div>
+          <p class="gs-text">
+            Si por error escribiste tu contraseña en una página falsa, cámbiala enseguida desde la aplicación oficial y cierra las sesiones abiertas en otros dispositivos.
+          </p>
+          <p class="gs-text">
+            En caso de haber entregado datos de una tarjeta o hecho una transferencia, llama de inmediato al banco para bloquear el acceso y guarda capturas de pantalla de todo lo que ocurrió como respaldo.
+          </p>
+          <p class="gs-text">
+            Para evitar futuros sustos, activa siempre la verificación en dos pasos en tus redes sociales y en WhatsApp, y nunca compartas códigos de seis dígitos con nadie.
+          </p>
+        </div>
+        <div class="gs-img-box">
+          <!-- Ícono de llave / verificación sin fondo .PNG -->
+          <img src="https://via.placeholder.com/110x110.png?text=CLAVE+PNG" alt="Verificación en dos pasos">
+        </div>
+      </div>
+
+      <hr class="gs-divider">
+      <div class="gs-btn-group">
+        <button class="gs-btn" onclick="goTab('inicio', 0)">Volver al Inicio</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.gs-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.gs-tab').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function goTab(id, index) {
+      const tabs = document.querySelectorAll('.gs-tab');
+      showTab(id, tabs[index]);
+    }
+
+    function toggleAcc(btn) {
+      const content = btn.nextElementSibling;
+      const isOpen = content.classList.contains('open');
+      content.classList.toggle('open');
+      btn.querySelector('span').textContent = isOpen ? '+' : '−';
+    }
+  </script>
+</body>
+</html>
